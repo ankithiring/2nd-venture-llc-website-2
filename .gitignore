@@ -1,0 +1,10 @@
+node_modules
+dist
+.DS_Store
+*.local
+.vercel
+godaddy-deploy.zip
+2nd-Venture-LLC-Website.zip
+test_zip_deploy
+
+.vercel

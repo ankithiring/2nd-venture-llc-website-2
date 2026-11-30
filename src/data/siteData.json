@@ -1,0 +1,23 @@
+{
+  "company": {
+    "name": "2nd Venture LLC",
+    "tagline": "Where talent meets vision",
+    "brandStatement": "DO MORE. 2ND VENTURE - WHERE TALENT MEETS VISION",
+    "experienceYears": "6 Years"
+  },
+  "navigation": [
+    { "name": "Home", "href": "#home" },
+    { "name": "About Us", "href": "#about" },
+    { "name": "Why Choose Us", "href": "#why-choose-us" },
+    { "name": "Services", "href": "#services" },
+    { "name": "Success Stories", "href": "#testimonials" },
+    { "name": "FAQ", "href": "#faq" },
+    { "name": "Contact", "href": "#contact" }
+  ],
+  "contact": {
+    "phone": "+1-214-814-1876",
+    "email": "info@2ndventurellc.com"
+  },
+  "testimonialsCount": 4,
+  "faqCount": 6
+}

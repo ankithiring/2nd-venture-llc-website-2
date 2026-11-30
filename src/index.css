@@ -1,0 +1,423 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Default Trust Blue design tokens */
+  --accent-primary-rgb: 59 130 246;
+  --accent-secondary-rgb: 96 165 250;
+  --bg-base: #0B0F19;
+  --bg-surface: #111827;
+  --bg-surface-subtle: #1F2937;
+  --border-color: #1F2937;
+  --border-hover: #374151;
+  --text-primary: #F3F4F6;
+  --text-muted: #94A3B8;
+  --accent-primary: #3B82F6;
+  --accent-hover: #2563EB;
+  --accent-gradient-to: #1D4ED8;
+  --accent-secondary: #60A5FA;
+  --accent-subtle: rgba(59, 130, 246, 0.12);
+  --accent-glow: rgba(59, 130, 246, 0.45);
+  --accent-border: rgba(59, 130, 246, 0.40);
+  --header-bg: rgba(11, 15, 25, 0.88);
+  --card-shadow: 0 12px 28px -6px rgba(0, 0, 0, 0.5);
+  --input-bg: #0B0F19;
+}
+
+[data-theme="light"],
+.light {
+  --bg-base: #F8FAFC;
+  --bg-surface: #FFFFFF;
+  --bg-surface-subtle: #F1F5F9;
+  --border-color: #E2E8F0;
+  --border-hover: #CBD5E1;
+  --text-primary: #0F172A;
+  --text-muted: #334155;
+  --header-bg: rgba(255, 255, 255, 0.92);
+  --card-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.06);
+  --input-bg: #FFFFFF;
+}
+
+@layer base {
+  body {
+    background-color: var(--bg-base);
+    color: var(--text-primary);
+    font-family: 'Inter', 'Plus Jakarta Sans', sans-serif;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Outfit', 'Space Grotesk', sans-serif;
+  }
+
+  /* Precise Scroll Margin for Fixed Modern Navbar */
+  section[id] {
+    scroll-margin-top: 72px;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-base);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--bg-surface-subtle);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--border-hover);
+}
+
+/* Glassmorphism & Surface Tokens */
+.glass-header {
+  background: var(--header-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.border-theme {
+  border-color: var(--border-color);
+}
+
+.bg-base {
+  background-color: var(--bg-base);
+}
+
+.surface-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--card-shadow);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.surface-card:hover {
+  border-color: var(--accent-border);
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px -6px rgba(0, 0, 0, 0.2), 0 0 20px -5px var(--accent-subtle);
+}
+
+.glow-btn-red,
+.glow-btn-accent {
+  background-color: var(--accent-primary);
+  box-shadow: 0 0 20px -3px var(--accent-glow), 0 0 8px 0 var(--accent-glow);
+  transition: all 0.2s ease-in-out;
+}
+
+.glow-btn-red:hover,
+.glow-btn-accent:hover {
+  background-color: var(--accent-hover);
+  box-shadow: 0 0 28px -2px var(--accent-glow), 0 0 12px 1px var(--accent-glow);
+  transform: translateY(-1px);
+}
+
+.bg-gradient-accent {
+  background-image: linear-gradient(135deg, var(--accent-primary), var(--accent-gradient-to));
+  background-color: var(--accent-primary);
+}
+
+.text-gradient-accent {
+  background-image: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  color: transparent !important;
+  display: inline-block;
+}
+
+@supports not ((-webkit-background-clip: text) or (background-clip: text)) {
+  .text-gradient-accent {
+    color: var(--accent-primary) !important;
+    background: none !important;
+  }
+}
+
+/* Keyframe animations */
+@keyframes slideDownDrawer {
+  from {
+    opacity: 0;
+    transform: translateY(-14px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-slideDownDrawer {
+  animation: slideDownDrawer 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* High-Contrast FAQ Expanded Accordion Styles */
+.faq-answer-container {
+  background-color: var(--bg-surface-subtle);
+  border-left: 4px solid var(--accent-primary) !important;
+  transition: all 0.2s ease-in-out;
+}
+
+/* ==========================================================================
+   Interactive 3D CSS Card-Flip Engine (6 Pillars & Core Capabilities)
+   ========================================================================== */
+
+.flip-card-3d-wrap {
+  perspective: 1200px;
+  -webkit-perspective: 1200px;
+}
+
+.flip-card-3d-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Flip trigger via hover OR active is-flipped class (supports both desktop hover & mobile tap) */
+.flip-card-3d-wrap:hover .flip-card-3d-inner,
+.flip-card-3d-wrap.is-flipped .flip-card-3d-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-card-3d-front,
+.flip-card-3d-back {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  border-radius: 1.25rem;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.flip-card-3d-front {
+  transform: rotateY(0deg);
+  z-index: 2;
+}
+
+.flip-card-3d-back {
+  transform: rotateY(180deg);
+  z-index: 1;
+}
+
+/* Glassmorphism Surface for Flip Cards */
+.glass-flip-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--card-shadow);
+}
+
+/* Day Mode specifics: Frosted clean glass with soft shadow and crisp high-contrast slate text */
+[data-theme="light"] .glass-flip-card,
+.light .glass-flip-card {
+  background-color: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-color: #E2E8F0;
+  box-shadow: 0 10px 25px -4px rgba(15, 23, 42, 0.08);
+}
+
+[data-theme="light"] .glass-flip-card:hover,
+.light .glass-flip-card:hover {
+  border-color: rgba(var(--accent-primary-rgb, 239 68 68), 0.5);
+  box-shadow: 0 18px 36px -6px rgba(15, 23, 42, 0.14), 0 0 16px -2px var(--accent-subtle);
+}
+
+/* Night Mode specifics: Deep dark translucent container with subtle neon border glow */
+[data-theme="dark"] .glass-flip-card,
+.dark .glass-flip-card {
+  background-color: rgba(17, 24, 39, 0.90);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-color: rgba(55, 65, 81, 0.85);
+  box-shadow: 0 14px 30px -6px rgba(0, 0, 0, 0.55);
+}
+
+[data-theme="dark"] .glass-flip-card:hover,
+.dark .glass-flip-card:hover {
+  border-color: var(--accent-primary);
+  box-shadow: 0 20px 40px -8px rgba(0, 0, 0, 0.7), 0 0 25px -4px var(--accent-glow);
+}
+
+/* Center subtle radial gradient to ensure text has maximum legibility over background hero image */
+.bg-radial-center-hero {
+  background: radial-gradient(
+    ellipse 75% 70% at 50% 50%,
+    rgba(11, 15, 23, 0.82) 0%,
+    rgba(11, 15, 23, 0.60) 45%,
+    rgba(11, 15, 23, 0.20) 75%,
+    transparent 100%
+  );
+}
+
+[data-theme="light"] .bg-radial-center-hero,
+.light .bg-radial-center-hero {
+  background: radial-gradient(
+    ellipse 75% 70% at 50% 50%,
+    rgba(255, 255, 255, 0.90) 0%,
+    rgba(255, 255, 255, 0.70) 45%,
+    rgba(255, 255, 255, 0.25) 75%,
+    transparent 100%
+  );
+}
+
+/* Default / Dark Mode: Off-white crisp high-contrast text (#F1F5F9 & #CBD5E1) */
+.faq-answer,
+.faq-answer p {
+  color: #F1F5F9 !important;
+  line-height: 1.7;
+}
+
+.faq-metadata {
+  color: #CBD5E1 !important;
+}
+
+.faq-topic-tag {
+  background-color: rgba(var(--accent-primary-rgb, 239 68 68), 0.16) !important;
+  border: 1px solid rgba(var(--accent-primary-rgb, 239 68 68), 0.35) !important;
+  color: #FFFFFF !important;
+}
+
+/* Day / Light Mode: High-contrast deep slate text (#0F172A & #334155) */
+[data-theme="light"] .faq-answer,
+[data-theme="light"] .faq-answer p,
+.light .faq-answer,
+.light .faq-answer p {
+  color: #0F172A !important;
+}
+
+[data-theme="light"] .faq-metadata,
+.light .faq-metadata {
+  color: #334155 !important;
+}
+
+[data-theme="light"] .faq-topic-tag,
+.light .faq-topic-tag {
+  color: var(--accent-primary) !important;
+  background-color: rgba(var(--accent-primary-rgb, 239 68 68), 0.10) !important;
+  border: 1px solid rgba(var(--accent-primary-rgb, 239 68 68), 0.25) !important;
+}
+
+/* High-Contrast About Section Cards */
+#about .surface-card h3 {
+  color: var(--text-primary) !important;
+  opacity: 1 !important;
+  -webkit-text-fill-color: var(--text-primary) !important;
+}
+
+#about .surface-card p.about-card-desc,
+#about .surface-card p.text-text-muted {
+  color: var(--text-muted) !important;
+  opacity: 1 !important;
+  -webkit-text-fill-color: var(--text-muted) !important;
+  line-height: 1.625;
+}
+
+[data-theme="dark"] #about .surface-card p.about-card-desc,
+[data-theme="dark"] #about .surface-card p.text-text-muted,
+.dark #about .surface-card p.about-card-desc,
+.dark #about .surface-card p.text-text-muted {
+  color: #CBD5E1 !important;
+  -webkit-text-fill-color: #CBD5E1 !important;
+}
+
+[data-theme="light"] #about .surface-card p.about-card-desc,
+[data-theme="light"] #about .surface-card p.text-text-muted,
+.light #about .surface-card p.about-card-desc,
+.light #about .surface-card p.text-text-muted {
+  color: #334155 !important;
+  -webkit-text-fill-color: #334155 !important;
+}
+
+/* High-Contrast Commitment Section Subtext & Why Choose Us Pillar Spotlight Description */
+.commitment-subtext,
+.pillar-spotlight-desc {
+  color: var(--text-muted) !important;
+  opacity: 1 !important;
+  -webkit-text-fill-color: var(--text-muted) !important;
+  line-height: 1.65;
+}
+
+[data-theme="dark"] .commitment-subtext,
+[data-theme="dark"] .pillar-spotlight-desc,
+.dark .commitment-subtext,
+.dark .pillar-spotlight-desc {
+  color: #CBD5E1 !important;
+  -webkit-text-fill-color: #CBD5E1 !important;
+}
+
+[data-theme="light"] .commitment-subtext,
+[data-theme="light"] .pillar-spotlight-desc,
+.light .commitment-subtext,
+.light .pillar-spotlight-desc {
+  color: #334155 !important;
+  -webkit-text-fill-color: #334155 !important;
+}
+
+/* High-Contrast Glass Flip Card Typography & 3D Acceleration */
+.flip-card-3d-wrap {
+  transform: translateZ(0);
+  -webkit-transform: translateZ(0);
+}
+
+.glass-flip-card h3,
+.glass-flip-card h4 {
+  color: var(--text-primary) !important;
+  opacity: 1 !important;
+  -webkit-text-fill-color: var(--text-primary) !important;
+}
+
+.glass-flip-card p {
+  color: var(--text-muted) !important;
+  opacity: 1 !important;
+  -webkit-text-fill-color: var(--text-muted) !important;
+}
+
+[data-theme="dark"] .glass-flip-card p,
+.dark .glass-flip-card p {
+  color: #CBD5E1 !important;
+  -webkit-text-fill-color: #CBD5E1 !important;
+}
+
+[data-theme="light"] .glass-flip-card p,
+.light .glass-flip-card p {
+  color: #334155 !important;
+  -webkit-text-fill-color: #334155 !important;
+}
+
+/* Continuous Linear Logo Marquee (Right-to-Left, Infinite Loop) */
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marquee 38s linear infinite;
+}
+
+.marquee-container:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+    transform: none;
+  }
+}
+
