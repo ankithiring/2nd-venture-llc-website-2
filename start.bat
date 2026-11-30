@@ -7,6 +7,10 @@ echo                 Starting Development Server
 echo =======================================================================
 echo.
 cd /d "%~dp0"
+if not exist node_modules (
+    echo [Setup] Installing dependencies for the first time...
+    call npm install
+)
 echo [1/2] Opening application in your default web browser...
 start http://localhost:3000
 echo.
