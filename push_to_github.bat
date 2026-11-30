@@ -1,34 +1,43 @@
 @echo off
 echo ========================================================
-echo   2nd Venture LLC - Push Clean Project to GitHub
+echo   2nd Venture LLC - Push Clean Code to Manager GitHub
 echo ========================================================
 echo.
-set /p REPO_URL="Enter your GitHub Repository URL (e.g., https://github.com/username/repo-name.git): "
-if "%REPO_URL%"=="" (
-    echo [ERROR] No repository URL entered. Aborting.
-    pause
-    exit /b 1
+echo Current Target GitHub Repo:
+echo https://github.com/ankithiring/2nd-venture-llc-website1.git
+echo.
+set /p USER_CHOICE="Press [Enter] to use this repo, or paste a different URL: "
+
+if not "%USER_CHOICE%"=="" (
+    echo Setting remote to: %USER_CHOICE%
+    git remote remove origin 2>nul
+    git remote add origin %USER_CHOICE%
 )
 
-echo.
-echo Setting remote origin to: %REPO_URL%
-git remote remove origin 2>nul
-git remote add origin %REPO_URL%
 git branch -M main
 
 echo.
-echo Pushing clean production code to GitHub...
+echo ========================================================
+echo   Pushing clean production files to GitHub (main branch)...
+echo   (If GitHub browser sign-in appears, approve it)
+echo ========================================================
+echo.
 git push -u origin main --force
 
 if %ERRORLEVEL% EQU 0 (
     echo.
     echo ========================================================
-    echo   SUCCESS! Clean project pushed to GitHub.
-    echo   Vercel will now automatically build and deploy!
+    echo   [SUCCESS] Code successfully pushed to GitHub!
+    echo   Vercel will now automatically trigger a clean build.
     echo ========================================================
 ) else (
     echo.
-    echo [ERROR] Push failed. Please check your GitHub permissions or URL.
+    echo ========================================================
+    echo   [ERROR] Push failed. 
+    echo   Please verify:
+    echo   1. You have write/push access to this GitHub repository.
+    echo   2. You are logged into the correct GitHub account in browser.
+    echo ========================================================
 )
 echo.
 pause
