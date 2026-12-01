@@ -548,7 +548,6 @@ export const siteData = {
       line: "Frankford road , Dallas, TX, 75252 US"
     },
     location: "Frankford road , Dallas, TX, 75252 US",
-    responseTime: "Guaranteed response within 2–4 business hours.",
     businessHours: "Monday – Friday: 8:00 AM – 6:00 PM CST"
   },
 

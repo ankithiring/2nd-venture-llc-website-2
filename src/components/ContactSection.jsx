@@ -3,7 +3,6 @@ import {
   Phone,
   Mail,
   MapPin,
-  Clock,
   Send,
   CheckCircle2,
   Copy,
@@ -226,17 +225,6 @@ export const ContactSection = ({ contact, selectedService, onResetSelectedServic
                   <div>
                     <span className="text-[10px] font-semibold text-text-muted uppercase block">Location</span>
                     <span className="text-xs sm:text-sm font-bold text-text-primary">{contact.address.line}</span>
-                  </div>
-                </div>
-
-                {/* Response SLA */}
-                <div className="flex items-center gap-3 p-3.5 rounded-xl bg-base border border-theme">
-                  <div className="w-10 h-10 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-500">
-                    <Clock className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <span className="text-[10px] font-semibold text-text-muted uppercase block">Response Timeline</span>
-                    <span className="text-xs sm:text-sm font-bold text-text-primary">{contact.responseTime}</span>
                   </div>
                 </div>
               </div>
